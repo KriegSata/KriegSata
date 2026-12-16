@@ -37,11 +37,22 @@ async function refresh() {
   $('#refresh').disabled = true
   $('#status').textContent = 'Checking GitHub…'
   try {
-    const res = await fetch('https://api.github.com/users/KriegSata/events/public?per_page=100',
-      {cache:'no-store', signal:AbortSignal.timeout(10000)})
-    if (!res.ok) throw Error()
-    const rows = (await res.json()).filter(e => e.type === 'PushEvent' &&
-      e.repo.name.toLowerCase() !== 'kriegsata/kriegsata' && e.payload.head && e.payload.ref)
+    async function github(path) {
+      const response = await fetch('https://api.github.com' + path,
+        {cache:'no-cache', signal:AbortSignal.timeout(10000)})
+      if (response.status === 409 && path.includes('/commits?')) return []
+      if (!response.ok) throw Error('GitHub request failed')
+      return response.json()
+    }
+    const repos = await github('/users/KriegSata/repos?sort=pushed&per_page=30')
+    const recent = repos.filter(repo => !repo.fork && repo.name.toLowerCase() !== 'kriegsata').slice(0,4)
+    const rows = (await Promise.all(recent.map(async repo =>
+      (await github('/repos/' + repo.full_name + '/commits?per_page=6')).map(commit => ({
+        repo: {name: repo.full_name},
+        payload: {head: commit.sha, ref: repo.default_branch},
+        created_at: commit.commit.committer.date
+      }))
+    ))).flat()
     if (!rows.length) throw Error()
     events = rows.sort((a,b) => b.created_at.localeCompare(a.created_at))
     draw(log)
@@ -133,4 +144,4 @@ narrow.onchange = () => panels.forEach(draw)
 panels.forEach(draw)
 renderStack()
 refresh()
-setInterval(()=>{if(!document.hidden)refresh()},600000)
+setInterval(()=>{if(!document.hidden)refresh()},300000)

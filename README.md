@@ -10,7 +10,7 @@ I work on machine learning projects and I’m currently learning Apache Kafka. I
 
 
 
-<picture><source media="(max-width: 650px)" srcset="assets/about-small.svg"><img width="100%" alt="Recent public pushes by KriegSata" src="assets/about.svg"></picture>
+<picture><source media="(max-width: 650px)" srcset="assets/about-small.svg"><img width="100%" alt="Recent public commits by KriegSata" src="assets/about.svg"></picture>
 
 
 

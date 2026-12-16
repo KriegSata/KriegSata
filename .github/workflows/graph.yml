@@ -1,8 +1,10 @@
 name: Refresh public push graph
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '*/5 * * *'
 permissions:
   contents: write
 jobs:
@@ -14,6 +16,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - run: python3 metrics.py
+        continue-on-error: true
       - run: |
           git config user.name github-actions[bot]
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

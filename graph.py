@@ -1,11 +1,34 @@
 import json,sys,urllib.request,os
 from pathlib import Path
 from html import escape
-api='https://api.github.com/users/KriegSata/events/public?per_page=100'
-events=json.load(open(sys.argv[1])) if len(sys.argv)>1 else json.load(urllib.request.urlopen(urllib.request.Request(api,headers={'Authorization':'Bearer '+os.environ['GITHUB_TOKEN']}),timeout=25))
-events.sort(key=lambda e:e['created_at'],reverse=True)
-rows=[e for e in events if e['type']=='PushEvent' and e['repo']['name'].lower()!='kriegsata/kriegsata'][:6]
-if not rows: raise SystemExit('No public pushes')
+def request(path):
+    headers = {'Accept': 'application/vnd.github+json'}
+    if token := os.getenv('GITHUB_TOKEN'):
+        headers['Authorization'] = 'Bearer ' + token
+    req = urllib.request.Request('https://api.github.com' + path, headers=headers)
+    with urllib.request.urlopen(req, timeout=25) as response:
+        return json.load(response)
+
+if len(sys.argv) > 1:
+    rows = [e for e in json.load(open(sys.argv[1], encoding='utf8')) if e['type'] == 'PushEvent' and e['repo']['name'].lower() != 'kriegsata/kriegsata']
+else:
+    repos = request('/users/KriegSata/repos?sort=pushed&per_page=30')
+    repos = [repo for repo in repos if not repo['fork'] and repo['name'].lower() != 'kriegsata']
+    rows = []
+    for repo in repos[:4]:
+        path = '/repos/' + repo['full_name'] + '/commits?per_page=6'
+        try:
+            commits = request(path)
+        except urllib.error.HTTPError as error:
+            if error.code == 409:
+                continue
+            raise
+        for commit in commits:
+            rows.append({'repo': {'name': repo['full_name']},
+                         'payload': {'head': commit['sha'], 'ref': repo['default_branch']},
+                         'created_at': commit['commit']['committer']['date']})
+rows = sorted(rows, key=lambda row: row['created_at'], reverse=True)[:6]
+if not rows: raise SystemExit('No public commits')
 for w,k in [(960,''),(480,'-small')]:
  small=w==480
  dy=60 if small else 42
@@ -18,7 +41,7 @@ for w,k in [(960,''),(480,'-small')]:
  <style>@media(prefers-reduced-motion:no-preference){{.push{{animation:logIn .6s backwards}}@keyframes logIn{{from{{opacity:0;transform:translateY(-12px)}}}}}}</style>
  <rect width="100%" height="100%" fill="#0e0b0e" rx="14" stroke="#39282b"/>
  <rect x="24" y="26" width="11" height="11" fill="{red}"/>
- {text(46,38,'about').replace('<text ', '<text font-size="20" font-weight="700" ')}{text(132,38,'git log --graph',gray)}{text(w-158,38,'public pushes',red)}
+ {text(46,38,'about').replace('<text ', '<text font-size="20" font-weight="700" ')}{text(132,38,'git log --graph',gray)}{text(w-158,38,'public commits',red)}
  <path d="M34 78v{dy*(len(rows)-1)}" stroke="{red}" stroke-width="2"/>"""
  for i,e in enumerate(rows):
   y=78+i*dy
