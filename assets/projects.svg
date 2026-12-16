@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="60" viewBox="0 0 960 60" font-family="Consolas,monospace"><style>
+@media(prefers-reduced-motion:no-preference){
+.a,.row,.tile,.flash{transform-box:fill-box;transform-origin:center}
+.a{animation:pop .55s var(--t) backwards}
+.row{animation:slide .55s var(--t) backwards}
+.tile{animation:assemble .78s cubic-bezier(.22,.8,.24,1) var(--t) backwards,shine .7s calc(2s + var(--x)) }
+.a.flash{animation:pop .4s var(--t) backwards,shine .55s calc(1.7s + var(--t))}
+@keyframes pop{from{opacity:0;transform:scale(.12)}70%{transform:scale(1.06)}}
+@keyframes slide{from{opacity:0;transform:translateX(-18px)}}
+@keyframes assemble{from{opacity:.08;transform:translate(var(--dx),var(--dy)) scale(.55)}45%{opacity:.9}75%{transform:scale(1.1)}}
+@keyframes shine{40%{fill:#ffb7a2}}
+}
+</style><rect x=".5" y=".5" width="959" height="59" rx="14" fill="#0e0b0e" stroke="#39282b"/><rect x="24" y="26" width="11" height="11" rx="1.4" fill="#ff5148" style="--t:0ms" class="a"/><text x="46" y="38" font-size="20" fill="#fff3ef" font-weight="700" text-anchor="start">projects</text><text x="161" y="37" font-size="14" fill="#baaeb2" font-weight="400" text-anchor="start">gh repo list</text></svg>
