@@ -14,6 +14,7 @@ for suffix in ['', '-small']:
     s = p.read_text(encoding='utf8')
     for x, value in [(420 if suffix else 840, str(523 + len(m['active_dates']))), (300 if suffix else 600, '30+')]:
         s = re.sub(r'(<text x="' + str(x) + r'"[^>]*font-size="24"[^>]*>)[^<]+', lambda match: match[1] + value, s)
+    s = s.replace(chr(194) + '·', '·')
     s = s.replace('Logarithmic scale', '523 baseline · languages self-reported')
     p.write_text(s, encoding='utf8')
 p = Path('data.js')
@@ -34,4 +35,6 @@ for suffix in ['', '-small']:
     Path(name).write_bytes(image.read_bytes())
     pattern = r'(?:https://raw.githubusercontent.com/KriegSata/KriegSata/[^/]+/)?assets/stats' + suffix + r'(?:-[a-f0-9]{12})?\.svg(?:\?[^"]*)?'
     markdown = re.sub(pattern, name, markdown)
+total = 523 + len(m['active_dates'])
+markdown = re.sub(r'\d+ active days(?: baseline)?(?=")', f'{total} active days', markdown)
 readme.write_text(markdown, encoding='utf8')
