@@ -30,26 +30,6 @@ I work on machine learning projects and I’m currently learning Apache Kafka. I
 
 
 
-<details><summary>Activity and language data</summary>
-
-
-
-2025-12-14 to 2026-12-16 · 423 contributions · longest streak 8 days
-
-
-
-Primary languages of public, non-fork repositories with a detected language.
-
-
-
-TypeScript (2) · JavaScript (2) · Java (2) · C (1) · Python (1) · GDScript (1) · CSS (1)
-
-
-
-</details>
-
-
-
 <picture><img width="100%" alt="Selected projects" src="assets/projects.svg"></picture>
 
 
