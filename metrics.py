@@ -22,3 +22,16 @@ assets, end = json.JSONDecoder().raw_decode(s[len('const assets='):])
 for suffix in ['', '-small']:
     assets['stats' + suffix] = Path('assets/stats' + suffix + '.svg').read_text(encoding='utf8')
 p.write_text('const assets=' + json.dumps(assets) + s[len('const assets=') + end:], encoding='utf8')
+
+# Use content filenames so GitHub cannot reuse a cached broken image.
+import hashlib
+readme = Path('README.md')
+markdown = readme.read_text(encoding='utf8')
+for suffix in ['', '-small']:
+    image = Path('assets/stats' + suffix + '.svg')
+    tag = hashlib.sha256(image.read_bytes()).hexdigest()[:12]
+    name = 'assets/stats' + suffix + '-' + tag + '.svg'
+    Path(name).write_bytes(image.read_bytes())
+    pattern = r'(?:https://raw.githubusercontent.com/KriegSata/KriegSata/[^/]+/)?assets/stats' + suffix + r'(?:-[a-f0-9]{12})?\.svg(?:\?[^"]*)?'
+    markdown = re.sub(pattern, name, markdown)
+readme.write_text(markdown, encoding='utf8')
