@@ -18,7 +18,7 @@ I work on machine learning projects and I’m currently learning Apache Kafka. I
 
 
 
-<picture><source media="(max-width: 650px)" srcset="assets/stats-small-89717f1c91b8.svg"><img width="100%" alt="14 repos · 3 stars · 30+ languages (user-reported) · 524 active days" src="assets/stats-b89fa67a6070.svg"></picture>
+<picture><source media="(max-width: 650px)" srcset="assets/stats-small-6966c518911f.svg"><img width="100%" alt="14 repos · 3 stars · 30+ languages (user-reported) · 525 active days" src="assets/stats-4b301f3264ce.svg"></picture>
 
 
 
