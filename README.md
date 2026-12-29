@@ -26,16 +26,6 @@ I work on machine learning projects and I’m currently learning Apache Kafka. I
 
 
 
-<a href="https://github.com/KriegSata/RAGnarock"><picture><source media="(max-width: 650px)" srcset="assets/RAGnarock-small.svg"><img width="100%" alt="RAGnarock · TypeScript — Answers questions from local files and cites the passages it used." src="assets/RAGnarock.svg"></picture></a>
+<a href="https://github.com/KriegSata/Shellfie-Crab-Identifictation"><img width="49%" alt="Shellfie-Crab-Identifictation · Python — Computer vision crab species identification powered by ML." src="assets/Shellfie-Crab-Identifictation-small.svg"></a> <a href="https://github.com/KriegSata/RAGnarock"><img width="49%" alt="RAGnarock · TypeScript — Answers questions from local files and cites the passages it used." src="assets/RAGnarock-small.svg"></a>
 
-
-
-<a href="https://github.com/KriegSata/OceanTest-main"><picture><source media="(max-width: 650px)" srcset="assets/OceanTest-main-small.svg"><img width="100%" alt="OceanTest-main · GDScript — A fishing game built in Godot." src="assets/OceanTest-main.svg"></picture></a>
-
-
-
-<a href="https://github.com/KriegSata/PrePrintShopApp"><picture><source media="(max-width: 650px)" srcset="assets/PrePrintShopApp-small.svg"><img width="100%" alt="PrePrintShopApp · Java — Print orders, payments and dashboards for staff and customers." src="assets/PrePrintShopApp.svg"></picture></a>
-
-
-
-<a href="https://github.com/KriegSata/MedicineDispensingSystem"><picture><source media="(max-width: 650px)" srcset="assets/MedicineDispensingSystem-small.svg"><img width="100%" alt="MedicineDispensingSystem · ZKTeco — A medicine dispenser that uses ZKTeco technology." src="assets/MedicineDispensingSystem.svg"></picture></a>
+<a href="https://github.com/KriegSata/PrePrintShopApp"><img width="49%" alt="PrePrintShopApp · Java — Print orders, payments and dashboards for staff and customers." src="assets/PrePrintShopApp-small.svg"></a> <a href="https://github.com/KriegSata/MedicineDispensingSystem"><img width="49%" alt="MedicineDispensingSystem · ZKTeco — A medicine dispenser that uses ZKTeco technology." src="assets/MedicineDispensingSystem-small.svg"></a>
