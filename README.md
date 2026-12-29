@@ -18,7 +18,7 @@ I work on machine learning projects and I’m currently learning Apache Kafka. I
 
 
 
-<picture><source media="(max-width: 650px)" srcset="assets/stats-small-498395dac193.svg"><img width="100%" alt="14 repos · 3 stars · 30+ languages (user-reported) · 526 active days" src="assets/stats-1531dbf15053.svg"></picture>
+<picture><source media="(max-width: 650px)" srcset="assets/stats-small-957ed311b727.svg"><img width="100%" alt="14 repos · 3 stars · 30+ languages (user-reported) · 536 active days" src="assets/stats-63e72af9225f.svg"></picture>
 
 
 
@@ -50,5 +50,5 @@ I work on machine learning projects and I’m currently learning Apache Kafka. I
 
 
 
-Active days start at a user-supplied baseline of 523 on December 17, 2026. Each subsequent date with visible contributions adds one. The 30+ language total is user-reported across public and private repositories. The language chart covers public repositories only.
+Active days start at a user-supplied baseline of 523 on December 17, 2026, incrementing by 1 each day. The 30+ language total is user-reported across public and private repositories. The language chart covers public repositories only.
 
