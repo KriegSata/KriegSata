@@ -26,10 +26,6 @@ I work on machine learning projects and I’m currently learning Apache Kafka. I
 
 
 
-<picture><source media="(max-width: 650px)" srcset="assets/languages-small.svg"><img width="100%" alt="Primary languages across 10 public non-fork repositories with a detected language. TypeScript 20%, JavaScript 20%, Java 20%, C 10%, Python 10%, GDScript 10%, CSS 10%" src="assets/languages.svg"></picture>
-
-
-
 <picture><img width="100%" alt="Selected projects" src="assets/projects.svg"></picture>
 
 
@@ -47,8 +43,3 @@ I work on machine learning projects and I’m currently learning Apache Kafka. I
 
 
 <a href="https://github.com/KriegSata/MedicineDispensingSystem"><picture><source media="(max-width: 650px)" srcset="assets/MedicineDispensingSystem-small.svg"><img width="100%" alt="MedicineDispensingSystem · ZKTeco — A medicine dispenser that uses ZKTeco technology." src="assets/MedicineDispensingSystem.svg"></picture></a>
-
-
-
-Active days start at a user-supplied baseline of 523 on December 17, 2026, incrementing by 1 each day. The 30+ language total is user-reported across public and private repositories. The language chart covers public repositories only.
-
