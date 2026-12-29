@@ -125,9 +125,11 @@ for (const [selector,delta] of [['#prev',-1],['#next',1]]) {
     if (narrow.matches) $('#stack').scrollIntoView({block:'start'})
   }
 }
-for (const [name,lang,desc] of projects) {
+for (const [repo,lang,desc] of projects) {
+  const name = repo.includes('/') ? repo.split('/')[1] : repo
+  const full = repo.includes('/') ? repo : 'KriegSata/' + repo
   const a = document.createElement('a'), img = new Image()
-  a.href = 'https://github.com/KriegSata/' + name
+  a.href = 'https://github.com/' + full
   img.src = 'assets/' + name + '-small.svg'
   img.alt = name + ' · ' + lang + ' — ' + desc
   a.append(img)
