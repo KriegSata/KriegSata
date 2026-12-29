@@ -64,7 +64,7 @@ async function refresh() {
   }
 }
 
-const categories = ['All','Languages','Cloud','Database','Frameworks','DevTools','More technologies']
+const categories = ['All','Languages','Cloud & Platforms','Database','Frameworks & Libraries','DevTools & DevOps']
 const names = groups.flat()
 const catalog = new Map(names.map((n,i) => [n,icons[i]]))
 const pageSize = 18
