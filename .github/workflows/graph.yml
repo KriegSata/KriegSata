@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '7,17,27,37,47,57 * * * *'
+    - cron: '0 */6 * * *'
 permissions:
   contents: write
 concurrency:
@@ -15,8 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Count active dates
+      - name: Update profile stats
         run: python3 metrics.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Refresh commit graph
         continue-on-error: true
         run: python3 graph.py
@@ -26,5 +28,5 @@ jobs:
         run: |
           git config user.name github-actions[bot]
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/about*.svg assets/stats*.svg metrics.json data.js README.md
+          git add -A assets/ metrics.json data.js README.md
           git diff --cached --quiet || (git commit -m "Refresh profile activity" && git push)
