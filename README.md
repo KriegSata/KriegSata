@@ -22,10 +22,6 @@ I work on machine learning projects and I’m currently learning Apache Kafka. I
 
 
 
-<picture><source media="(max-width: 650px)" srcset="assets/activity-small.svg"><img width="100%" alt="423 contributions, longest streak of 8 days." src="assets/activity.svg"></picture>
-
-
-
 <picture><img width="100%" alt="Selected projects" src="assets/projects.svg"></picture>
 
 
