@@ -1,12 +1,12 @@
-<picture><source media="(max-width: 650px)" srcset="assets/hero-small.svg"><img width="100%" alt="KriegSata · Machine learning, Linux and security" src="assets/hero.svg"></picture>
+<picture><source media="(max-width: 650px)" srcset="assets/hero-small-557bc4017278.svg"><img width="100%" alt="KriegSata · Machine learning, Linux and security" src="assets/hero-12f2cce0f061.svg"></picture>
 
 
 
-I work on machine learning projects and I’m currently learning Apache Kafka. I’m open to penetration testing projects and would love to compare notes on safe sandbox testing. Ask me about Linux or coffee.
+I build machine learning & computer vision systems and FastAPI backends. I’m open to penetration testing projects and would love to compare notes on safe sandbox testing. Ask me about Linux or coffee.
 
 
 
-[LinkedIn](https://www.linkedin.com/in/michael-angelo-bejona-985424370/) · [CodePen](https://codepen.io/kriegsata) · [Public activity](https://github.com/KriegSata?tab=overview)
+[Portfolio](https://github.com/KriegSata/Personal-Portfolio) · [LinkedIn](https://www.linkedin.com/in/michael-angelo-bejona-985424370/) · [CodePen](https://codepen.io/kriegsata)
 
 
 
