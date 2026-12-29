@@ -1,4 +1,4 @@
-import json,sys,urllib.request,os
+import hashlib,json,re,sys,urllib.request,os
 from pathlib import Path
 from html import escape
 def request(path):
@@ -50,3 +50,25 @@ for w,k in [(960,''),(480,'-small')]:
   branch=e['payload']['ref'].removeprefix('refs/heads/')
   svg+=f"""<a class="push" style="animation-delay:{i*180}ms" href="https://github.com/{escape(repo)}/commit/{sha}" target="_blank" rel="noopener"><rect x="21" y="{y-17}" width="{w-40}" height="{dy}" fill="transparent"/><rect x="28" y="{y-6}" width="12" height="12" rx="2" stroke="{red}" stroke-width="2" fill="{red if i else '#0e0b0e'}"/>{text(58,y+5,sha[:7],red)}{text(150,y+5,repo.split('/')[1][:29])}{text(58 if small else 558,y+28 if small else y+5,'↳ '+branch[:20],gray)}{text(w-119,y+28 if small else y+5,e['created_at'][:10],gray)}</a>"""
  Path('assets/about'+k+'.svg').write_text(svg+'</svg>',encoding='utf8')
+
+data_path = Path('data.js')
+data_text = data_path.read_text(encoding='utf8')
+assets, end = json.JSONDecoder().raw_decode(data_text[len('const assets='):])
+for suffix in ['', '-small']:
+    assets['about' + suffix] = Path('assets/about' + suffix + '.svg').read_text(encoding='utf8')
+data_path.write_text('const assets=' + json.dumps(assets) + data_text[len('const assets=') + end:], encoding='utf8')
+
+readme = Path('README.md')
+markdown = readme.read_text(encoding='utf8')
+for suffix in ['', '-small']:
+    image = Path('assets/about' + suffix + '.svg')
+    tag = hashlib.sha256(image.read_bytes()).hexdigest()[:12]
+    name = 'assets/about' + suffix + '-' + tag + '.svg'
+    for old in Path('assets').glob('about' + suffix + '-*.svg'):
+        if re.fullmatch(r'about' + re.escape(suffix) + r'-[a-f0-9]{12}\.svg', old.name) and old.name != Path(name).name:
+            old.unlink()
+    Path(name).write_bytes(image.read_bytes())
+    pattern = r'(?:https://raw.githubusercontent.com/KriegSata/KriegSata/[^/]+/)?assets/about' + suffix + r'(?:-[a-f0-9]{12})?\.svg(?:\?[^"]*)?'
+    markdown = re.sub(pattern, name, markdown)
+readme.write_text(markdown, encoding='utf8')
+
