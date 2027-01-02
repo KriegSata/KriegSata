@@ -10,7 +10,7 @@ I build machine learning & computer vision systems and FastAPI backends. I’m o
 
 
 
-<picture><source media="(max-width: 650px)" srcset="assets/about-small-da4f03697023.svg"><img width="100%" alt="Recent public commits by KriegSata" src="assets/about-9d35d0427a1e.svg"></picture>
+<picture><source media="(max-width: 650px)" srcset="assets/about-small-0a1450dbad57.svg"><img width="100%" alt="Recent public commits by KriegSata" src="assets/about-706b1d7d8e11.svg"></picture>
 
 
 
