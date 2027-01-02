@@ -18,7 +18,7 @@ I build machine learning & computer vision systems and FastAPI backends. I’m o
 
 
 
-<picture><source media="(max-width: 650px)" srcset="assets/stack-small-dd1aa56139e2.svg"><img width="100%" alt="C, C++, Java, Python, JavaScript, TypeScript, Cloudflare, Firebase, Google Cloud, AWS, Hostinger VPS, Tailscale, WireGuard, PostgreSQL, MongoDB, MySQL, Redis, SQLite, FastAPI, Node.js, React, Spring, Apache ECharts, SQLAlchemy, TensorFlow, PyTorch, Ultralytics, ONNX, OpenCV, Pillow, NumPy, Git, GitHub, Apache, Apache Tomcat, Nginx, Gradle, Vite, Docker, Kubernetes, Terraform, Postman" src="assets/stack-a07d566a0f84.svg"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/stack-light-077a1f614bf4.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack-1e20be06c2e4.svg"><img width="100%" alt="C, C++, Java, Python, JavaScript, TypeScript, Rust, Cloudflare, Firebase, Google Cloud, AWS, Hostinger VPS, Tailscale, WireGuard, PostgreSQL, MongoDB, MySQL, Redis, SQLite, FastAPI, Node.js, React, Spring, Apache ECharts, SQLAlchemy, TensorFlow, PyTorch, Ultralytics, ONNX, OpenCV, Pillow, NumPy, Tauri, Git, GitHub, Apache, Apache Tomcat, Nginx, Gradle, Vite, Docker, Kubernetes, Terraform, Postman" src="assets/stack-1e20be06c2e4.svg"></picture>
 
 
 
