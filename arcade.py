@@ -95,7 +95,10 @@ def build_snake_path(cols: int, cells: dict, max_steps: int = 160):
     return path
 
 
-def render_arcade(cols: int, cells: dict, path: list, total_label: str, small: bool) -> str:
+COLORS_LIGHT = ['#f2e7e7', '#f7c6c4', '#ef8c88', '#e04f4a', '#b81d24']
+
+
+def render_arcade(cols: int, cells: dict, path: list, total_label: str, small: bool, light: bool = False) -> str:
     # For small viewport, show the latest 28 weeks so tiles stay crisp and readable
     if small:
         col_offset = max(0, cols - 28)
@@ -118,6 +121,41 @@ def render_arcade(cols: int, cells: dict, path: list, total_label: str, small: b
         grid_y = 68
         vis_cells = cells
         vis_path = path
+
+    if light:
+        palette = COLORS_LIGHT
+        bg = '#fffbfa'
+        border = '#e4d2d4'
+        fg = '#1c1116'
+        muted = '#6b5159'
+        accent = '#d63631'
+        eaten = '#f2e7e7'
+        flash = '#ff7a70'
+        seg_styles = [
+            ('#1c1116', 1.0, 0),
+            ('#b81d24', 0.95, 1),
+            ('#d63631', 0.85, 2),
+            ('#e04f4a', 0.72, 3),
+            ('#ef8c88', 0.56, 4),
+            ('#f2a29e', 0.42, 5),
+        ]
+    else:
+        palette = COLORS
+        bg = '#0e0b0e'
+        border = '#39282b'
+        fg = '#fff4ee'
+        muted = '#c3b5b6'
+        accent = '#ff6259'
+        eaten = '#191216'
+        flash = '#ffe0d6'
+        seg_styles = [
+            ('#fff3ef', 1.0, 0),
+            ('#ff8a7a', 0.95, 1),
+            ('#ff6259', 0.85, 2),
+            ('#e03b35', 0.72, 3),
+            ('#b52328', 0.56, 4),
+            ('#7d1820', 0.40, 5),
+        ]
 
     dur = 18.0 if small else 24.0
     n_steps = len(vis_path) - 1
@@ -146,11 +184,11 @@ def render_arcade(cols: int, cells: dict, path: list, total_label: str, small: b
         '}'
         '@media(prefers-reduced-motion:reduce){.snake{display:none}}'
         '</style>',
-        f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="15" fill="#0e0b0e" stroke="#39282b"/>',
-        '<rect class="dot" x="24" y="26" width="11" height="11" rx="2" fill="#ff554b"/>',
-        '<text x="46" y="38" fill="#fff4ee" font-size="20" font-weight="700" text-anchor="start">arcade</text>',
-        '<text x="132" y="37" fill="#c3b5b6" font-size="14" font-weight="400" text-anchor="start">snake --contributions</text>',
-        f'<text x="{w-24}" y="37" fill="#ff6259" font-size="14" font-weight="700" text-anchor="end">{escape(total_label)} commits</text>',
+        f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="15" fill="{bg}" stroke="{border}"/>',
+        f'<rect class="dot" x="24" y="26" width="11" height="11" rx="2" fill="{accent}"/>',
+        f'<text x="46" y="38" fill="{fg}" font-size="20" font-weight="700" text-anchor="start">arcade</text>',
+        f'<text x="132" y="37" fill="{muted}" font-size="14" font-weight="400" text-anchor="start">snake --contributions</text>',
+        f'<text x="{w-24}" y="37" fill="{accent}" font-size="14" font-weight="700" text-anchor="end">{escape(total_label)} commits</text>',
     ]
 
     # Contribution cells
@@ -158,14 +196,14 @@ def render_arcade(cols: int, cells: dict, path: list, total_label: str, small: b
         for r in range(7):
             lv = vis_cells.get((c, r), 0)
             x, y = xy(c, r)
-            fill = COLORS[lv]
+            fill = palette[lv]
             if (c, r) in eat_step and n_steps > 0:
                 t = max(0.02, min(0.92, eat_step[(c, r)] / n_steps))
                 t_flash = min(0.94, t + 0.015)
                 t_gone = min(0.96, t + 0.035)
                 parts.append(
                     f'<rect x="{x}" y="{y}" width="{cell_size}" height="{cell_size}" rx="2.5" fill="{fill}">'
-                    f'<animate attributeName="fill" values="{fill};{fill};#ffe0d6;#191216;#191216;{fill}" '
+                    f'<animate attributeName="fill" values="{fill};{fill};{flash};{eaten};{eaten};{fill}" '
                     f'keyTimes="0;{t:.4f};{t_flash:.4f};{t_gone:.4f};0.9700;1" dur="{dur}s" repeatCount="indefinite"/>'
                     f'</rect>'
                 )
@@ -175,15 +213,8 @@ def render_arcade(cols: int, cells: dict, path: list, total_label: str, small: b
                 )
 
     # Snake segments (head + 5 trailing body segments)
-    seg_styles = [
-        ('#fff3ef', 1.0, 0),
-        ('#ff8a7a', 0.95, 1),
-        ('#ff6259', 0.85, 2),
-        ('#e03b35', 0.72, 3),
-        ('#b52328', 0.56, 4),
-        ('#7d1820', 0.40, 5),
-    ]
-    parts.append('<g class="snake" filter="url(#glow)">')
+    snake_filter = '' if light else ' filter="url(#glow)"'
+    parts.append(f'<g class="snake"{snake_filter}>')
     for seg_color, seg_op, lag in reversed(seg_styles):
         shifted = vis_path[-lag:] + vis_path[:-lag] if lag else vis_path
         xs = ';'.join(str(xy(c, r)[0]) for c, r in shifted)
@@ -201,12 +232,13 @@ def render_arcade(cols: int, cells: dict, path: list, total_label: str, small: b
 
     # Footer legend
     foot_y = h - 18
+    foot_col = muted if light else '#9e8e92'
     parts.append(
-        f'<text x="24" y="{foot_y}" fill="#9e8e92" font-size="12" text-anchor="start">live contribution snake</text>'
+        f'<text x="24" y="{foot_y}" fill="{foot_col}" font-size="12" text-anchor="start">live contribution snake</text>'
     )
     lx = w - 24 - 5 * 14
-    parts.append(f'<text x="{lx - 8}" y="{foot_y}" fill="#9e8e92" font-size="11" text-anchor="end">Less</text>')
-    for idx, col_hex in enumerate(COLORS):
+    parts.append(f'<text x="{lx - 8}" y="{foot_y}" fill="{foot_col}" font-size="11" text-anchor="end">Less</text>')
+    for idx, col_hex in enumerate(palette):
         parts.append(f'<rect x="{lx + idx * 14}" y="{foot_y - 9}" width="10" height="10" rx="2" fill="{col_hex}"/>')
     parts.append('</svg>')
     return ''.join(parts)
@@ -216,11 +248,11 @@ def main():
     cols, cells, total_label = fetch_contributions()
     path = build_snake_path(cols, cells, max_steps=165)
 
-    for suffix, small in [('', False), ('-small', True)]:
-        svg = render_arcade(cols, cells, path, total_label, small)
-        Path(f'assets/arcade{suffix}.svg').write_text(svg, encoding='utf8')
+    Path('assets/arcade.svg').write_text(render_arcade(cols, cells, path, total_label, small=False, light=False), encoding='utf8')
+    Path('assets/arcade-small.svg').write_text(render_arcade(cols, cells, path, total_label, small=True, light=False), encoding='utf8')
+    Path('assets/arcade-light.svg').write_text(render_arcade(cols, cells, path, total_label, small=False, light=True), encoding='utf8')
 
-    # Sync to data.js
+    # Sync dark desktop & small SVGs to data.js
     dp = Path('data.js')
     ds = dp.read_text(encoding='utf8')
     assets, end = json.JSONDecoder().raw_decode(ds[len('const assets='):])
@@ -228,30 +260,37 @@ def main():
         assets['arcade' + suffix] = Path(f'assets/arcade{suffix}.svg').read_text(encoding='utf8')
     dp.write_text('const assets=' + json.dumps(assets) + ds[len('const assets=') + end:], encoding='utf8')
 
-    # Cache-bust in README.md
+    # Cache-bust dark & light desktop SVGs in README.md and clean old hashed files
+    dark_tag = hashlib.sha256(Path('assets/arcade.svg').read_bytes()).hexdigest()[:12]
+    light_tag = hashlib.sha256(Path('assets/arcade-light.svg').read_bytes()).hexdigest()[:12]
+    dark_name = f'assets/arcade-{dark_tag}.svg'
+    light_name = f'assets/arcade-light-{light_tag}.svg'
+
+    for old in Path('assets').glob('arcade-*.svg'):
+        if re.fullmatch(r'arcade-[a-f0-9]{12}\.svg', old.name) and old.name != Path(dark_name).name:
+            old.unlink()
+    for old in Path('assets').glob('arcade-small-*.svg'):
+        if re.fullmatch(r'arcade-small-[a-f0-9]{12}\.svg', old.name):
+            old.unlink()
+    for old in Path('assets').glob('arcade-light-*.svg'):
+        if re.fullmatch(r'arcade-light-[a-f0-9]{12}\.svg', old.name) and old.name != Path(light_name).name:
+            old.unlink()
+
+    Path(dark_name).write_bytes(Path('assets/arcade.svg').read_bytes())
+    Path(light_name).write_bytes(Path('assets/arcade-light.svg').read_bytes())
+
     readme = Path('README.md')
     md = readme.read_text(encoding='utf8')
-    hashed = {}
-    for suffix in ['', '-small']:
-        image = Path(f'assets/arcade{suffix}.svg')
-        tag = hashlib.sha256(image.read_bytes()).hexdigest()[:12]
-        name = f'assets/arcade{suffix}-{tag}.svg'
-        for old in Path('assets').glob(f'arcade{suffix}-*.svg'):
-            if re.fullmatch(r'arcade' + re.escape(suffix) + r'-[a-f0-9]{12}\.svg', old.name) and old.name != Path(name).name:
-                old.unlink()
-        Path(name).write_bytes(image.read_bytes())
-        hashed[suffix] = name
-
     tag_html = (
-        f'<picture><source media="(max-width: 650px)" srcset="{hashed["-small"]}">'
-        f'<img width="100%" alt="Animated contribution snake · {total_label} commits" src="{hashed[""]}"></picture>'
+        f'<picture>'
+        f'<source media="(prefers-color-scheme: light)" srcset="{light_name}">'
+        f'<source media="(prefers-color-scheme: dark)" srcset="{dark_name}">'
+        f'<img width="100%" alt="Animated contribution snake · {total_label} commits" src="{dark_name}">'
+        f'</picture>'
     )
-    if re.search(r'<picture>[^<]*<source[^>]*assets/arcade-small[^<]*<img[^>]*assets/arcade[^>]*></picture>', md):
-        md = re.sub(
-            r'<picture>[^<]*<source[^>]*assets/arcade-small[^<]*<img[^>]*assets/arcade[^>]*></picture>',
-            tag_html,
-            md,
-        )
+    pattern = re.compile(r'<picture>[^<]*<source[^>]*assets/arcade-(?:small|light)[^<]*(?:<source[^>]*assets/arcade-[^<]*)?<img[^>]*assets/arcade[^>]*></picture>')
+    if pattern.search(md):
+        md = pattern.sub(tag_html, md, count=1)
     else:
         marker = '<picture><img width="100%" alt="Selected projects" src="assets/projects.svg"></picture>'
         md = md.replace(marker, tag_html + '\n\n\n\n' + marker, 1)
@@ -260,3 +299,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
