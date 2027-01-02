@@ -28,7 +28,7 @@ def fetch_repos(user='KriegSata'):
         page += 1
     return all_repos
 
-def render_stats_svg(small, repo_count, star_count, tool_count, total, month_label):
+def render_stats_svg(small, repo_count, star_count, tool_count, total, month_label, light=False):
     width = 480 if small else 960
     centers = (60, 180, 300, 420) if small else (120, 360, 600, 840)
     dividers = (120, 240, 360) if small else (240, 480, 720)
@@ -40,11 +40,18 @@ def render_stats_svg(small, repo_count, star_count, tool_count, total, month_lab
     ]
     max_val = max((val for _, val in columns), default=0) or 1
 
+    if light:
+        bg, border, fg, muted, div_col, accent = '#fffbfa', '#e4d2d4', '#1c1116', '#6b5159', '#e8d7d9', '#d63631'
+        wave_peak = 'filter:brightness(1.22) saturate(1.15)'
+    else:
+        bg, border, fg, muted, div_col, accent = '#0e0b0e', '#39282b', '#fff3ef', '#c3b5b6', '#302427', '#ff5148'
+        wave_peak = 'filter:brightness(1.45)'
+
     stats_style = (
         '<style>@media(prefers-reduced-motion:no-preference){'
         '.a{transform-box:fill-box;transform-origin:center;animation:pop .55s var(--t) backwards,barWave 4.6s ease-in-out calc(1.2s + var(--t)) infinite}'
         '@keyframes pop{from{opacity:0;transform:scale(.12)}70%{transform:scale(1.06)}}'
-        '@keyframes barWave{0%,68%,100%{filter:brightness(1)}80%{filter:brightness(1.45)}}'
+        f'@keyframes barWave{{0%,68%,100%{{filter:brightness(1)}}80%{{{wave_peak}}}}}'
         '.live-dot{transform-box:fill-box;transform-origin:center;animation:dotBeat 2.2s ease-in-out infinite}'
         '@keyframes dotBeat{0%,100%{opacity:.55;transform:scale(.85)}50%{opacity:1;transform:scale(1.2)}}'
         '}</style>'
@@ -52,24 +59,24 @@ def render_stats_svg(small, repo_count, star_count, tool_count, total, month_lab
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="266" viewBox="0 0 {width} 266" font-family="Consolas,monospace">',
         stats_style,
-        f'<rect x=".5" y=".5" width="{width - 1}" height="265" rx="14" fill="#0e0b0e" stroke="#39282b"/>',
-        '<rect x="24" y="26" width="11" height="11" rx="1.4" fill="#ff5148" class="live-dot"/>',
-        '<text x="46" y="38" font-size="20" fill="#fff3ef" font-weight="700" text-anchor="start">stats</text>',
-        f'<text x="125" y="37" font-size="14" fill="#c3b5b6" font-weight="400" text-anchor="start">public repos · {month_label}</text>',
+        f'<rect x=".5" y=".5" width="{width - 1}" height="265" rx="14" fill="{bg}" stroke="{border}"/>',
+        f'<rect x="24" y="26" width="11" height="11" rx="1.4" fill="{accent}" class="live-dot"/>',
+        f'<text x="46" y="38" font-size="20" fill="{fg}" font-weight="700" text-anchor="start">stats</text>',
+        f'<text x="125" y="37" font-size="14" fill="{muted}" font-weight="400" text-anchor="start">public repos · {month_label}</text>',
     ]
     for col_idx, (cx, (label, val)) in enumerate(zip(centers, columns)):
         bars = max(1, min(12, round(12 * math.log1p(val) / math.log1p(max_val))))
         value_y = 185 - (bars - 1) * 7 - 13
-        parts.append(f'<text x="{cx}" y="220" font-size="15" fill="#c3b5b6" font-weight="400" text-anchor="middle">{label}</text>')
-        parts.append(f'<text x="{cx}" y="{value_y}" font-size="24" fill="#fff3ef" font-weight="700" text-anchor="middle">{val}</text>')
+        parts.append(f'<text x="{cx}" y="220" font-size="15" fill="{muted}" font-weight="400" text-anchor="middle">{label}</text>')
+        parts.append(f'<text x="{cx}" y="{value_y}" font-size="24" fill="{fg}" font-weight="700" text-anchor="middle">{val}</text>')
         for i in range(bars):
             y = 185 - i * 7
             color = f'rgb({140 + i * 9},{12 + i * 4},{25 + i * 3})'
             delay = col_idx * 170 + i * 75
             parts.append(f'<rect x="{cx - 29}" y="{y}" width="58" height="6" rx="1.4" fill="{color}" style="--t:{delay}ms" class="a"/>')
-    parts.append('<text x="20" y="250" font-size="13" fill="#c3b5b6" font-weight="400" text-anchor="start">523 baseline · live GitHub stats</text>')
+    parts.append(f'<text x="20" y="250" font-size="13" fill="{muted}" font-weight="400" text-anchor="start">523 baseline · live GitHub stats</text>')
     for dx in dividers:
-        parts.append(f'<path d="M{dx} 65v164" stroke="#302427"/>')
+        parts.append(f'<path d="M{dx} 65v164" stroke="{div_col}"/>')
     parts.append('</svg>')
     return ''.join(parts)
 
@@ -104,30 +111,47 @@ p.write_text(json.dumps(m, indent=2), encoding='utf8')
 month_label = today.strftime('%b %Y')
 for suffix in ['', '-small']:
     sp = Path('assets/stats' + suffix + '.svg')
-    svg = render_stats_svg(bool(suffix), repo_count, star_count, tool_count, total, month_label)
+    svg = render_stats_svg(bool(suffix), repo_count, star_count, tool_count, total, month_label, light=False)
     sp.write_text(svg, encoding='utf8')
     assets['stats' + suffix] = svg
+
+light_svg = render_stats_svg(False, repo_count, star_count, tool_count, total, month_label, light=True)
+Path('assets/stats-light.svg').write_text(light_svg, encoding='utf8')
 
 dp.write_text('const assets=' + json.dumps(assets) + ds[len('const assets=') + end:], encoding='utf8')
 
 # Use content filenames so GitHub cannot reuse a cached broken image.
+dark_tag = hashlib.sha256(Path('assets/stats.svg').read_bytes()).hexdigest()[:12]
+light_tag = hashlib.sha256(Path('assets/stats-light.svg').read_bytes()).hexdigest()[:12]
+dark_name = f'assets/stats-{dark_tag}.svg'
+light_name = f'assets/stats-light-{light_tag}.svg'
+
+for old in Path('assets').glob('stats-*.svg'):
+    if re.fullmatch(r'stats-[a-f0-9]{12}\.svg', old.name) and old.name != Path(dark_name).name:
+        old.unlink()
+for old in Path('assets').glob('stats-small-*.svg'):
+    if re.fullmatch(r'stats-small-[a-f0-9]{12}\.svg', old.name):
+        old.unlink()
+for old in Path('assets').glob('stats-light-*.svg'):
+    if re.fullmatch(r'stats-light-[a-f0-9]{12}\.svg', old.name) and old.name != Path(light_name).name:
+        old.unlink()
+
+Path(dark_name).write_bytes(Path('assets/stats.svg').read_bytes())
+Path(light_name).write_bytes(Path('assets/stats-light.svg').read_bytes())
+
 readme = Path('README.md')
 markdown = readme.read_text(encoding='utf8')
-for suffix in ['', '-small']:
-    image = Path('assets/stats' + suffix + '.svg')
-    tag = hashlib.sha256(image.read_bytes()).hexdigest()[:12]
-    name = 'assets/stats' + suffix + '-' + tag + '.svg'
-    for old in Path('assets').glob('stats' + suffix + '-*.svg'):
-        if re.fullmatch(r'stats' + re.escape(suffix) + r'-[a-f0-9]{12}\.svg', old.name) and old.name != Path(name).name:
-            old.unlink()
-    Path(name).write_bytes(image.read_bytes())
-    pattern = r'(?:https://raw.githubusercontent.com/KriegSata/KriegSata/[^/]+/)?assets/stats' + suffix + r'(?:-[a-f0-9]{12})?\.svg(?:\?[^"]*)?'
-    markdown = re.sub(pattern, name, markdown)
-markdown = re.sub(
-    r'\d+ repos · \d+ stars · [^"]+ active days(?: baseline)?(?=")',
-    f'{repo_count} repos · {star_count} stars · {tool_count} tools · {total} active days',
-    markdown,
+alt_text = f'{repo_count} repos · {star_count} stars · {tool_count} tools · {total} active days'
+tag_html = (
+    f'<picture>'
+    f'<source media="(prefers-color-scheme: light)" srcset="{light_name}">'
+    f'<source media="(prefers-color-scheme: dark)" srcset="{dark_name}">'
+    f'<img width="100%" alt="{alt_text}" src="{dark_name}">'
+    f'</picture>'
 )
+pattern = re.compile(r'<picture>[^<]*<source[^>]*assets/stats-(?:small|light)[^<]*(?:<source[^>]*assets/stats-[^<]*)?<img[^>]*assets/stats[^>]*></picture>')
+if pattern.search(markdown):
+    markdown = pattern.sub(tag_html, markdown, count=1)
 readme.write_text(markdown, encoding='utf8')
 
 index_path = Path('index.html')
