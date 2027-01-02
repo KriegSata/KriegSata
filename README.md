@@ -10,7 +10,7 @@ I build machine learning & computer vision systems and FastAPI backends. I’m o
 
 
 
-<picture><source media="(max-width: 650px)" srcset="assets/about-small-e345537781d8.svg"><img width="100%" alt="Recent public commits by KriegSata" src="assets/about-9c7f76c6b3a1.svg"></picture>
+<picture><source media="(max-width: 650px)" srcset="assets/about-small-da4f03697023.svg"><img width="100%" alt="Recent public commits by KriegSata" src="assets/about-9d35d0427a1e.svg"></picture>
 
 
 
@@ -18,7 +18,7 @@ I build machine learning & computer vision systems and FastAPI backends. I’m o
 
 
 
-<picture><source media="(max-width: 650px)" srcset="assets/stats-small-743786ebba8a.svg"><img width="100%" alt="13 repos · 3 stars · 42 tools · 539 active days" src="assets/stats-58f612dc9c8b.svg"></picture>
+<picture><source media="(max-width: 650px)" srcset="assets/stats-small-552bb077e29f.svg"><img width="100%" alt="14 repos · 3 stars · 42 tools · 539 active days" src="assets/stats-7f127a6dea6f.svg"></picture>
 
 
 
