@@ -27,6 +27,11 @@ jobs:
       - name: Refresh contribution snake
         continue-on-error: true
         run: python3 arcade.py
+      - name: Refresh pixel studio
+        continue-on-error: true
+        run: python3 studio.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Publish changed cards
         run: |
           git config user.name github-actions[bot]
