@@ -10,11 +10,11 @@ I build machine learning & computer vision systems and FastAPI backends. I’m o
 
 
 
-<picture><source media="(max-width: 650px)" srcset="assets/studio-small-38a71a46da34.svg"><img width="100%" alt="KriegSata animated pixel studio · live scrolling commits, coffee and Linux" src="assets/studio-409d9377246a.svg"></picture>
+<picture><source media="(max-width: 650px)" srcset="assets/studio-small-38045b121f5e.svg"><img width="100%" alt="KriegSata animated pixel studio · live scrolling commits, coffee and Linux" src="assets/studio-db8363b7487e.svg"></picture>
 
 
 
-<picture><source media="(max-width: 650px)" srcset="assets/about-small-7d95c394911b.svg"><img width="100%" alt="Recent public commits by KriegSata" src="assets/about-b95cdc0a3414.svg"></picture>
+<picture><source media="(max-width: 650px)" srcset="assets/about-small-6671820afec3.svg"><img width="100%" alt="Recent public commits by KriegSata" src="assets/about-ad3e789fb355.svg"></picture>
 
 
 
@@ -26,7 +26,7 @@ I build machine learning & computer vision systems and FastAPI backends. I’m o
 
 
 
-<picture><source media="(max-width: 650px)" srcset="assets/arcade-small-433c36e23d32.svg"><img width="100%" alt="Animated contribution snake · 1,136 commits" src="assets/arcade-5dd745107596.svg"></picture>
+<picture><source media="(max-width: 650px)" srcset="assets/arcade-small-85036d39bbe1.svg"><img width="100%" alt="Animated contribution snake · 1,162 commits" src="assets/arcade-aa0b3ff6b5ff.svg"></picture>
 
 
 
