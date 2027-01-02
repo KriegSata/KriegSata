@@ -7,11 +7,13 @@ I build machine learning & computer vision systems and FastAPI backends. I’m o
 
 
 <p align="center">
-  <a href="https://github.com/KriegSata/Personal-Portfolio"><picture><source media="(prefers-color-scheme: light)" srcset="assets/link-portfolio-light.svg"><img width="184" alt="Portfolio" src="assets/link-portfolio.svg"></picture></a>
+  <a href="https://kalebsux.engineer/"><picture><source media="(prefers-color-scheme: light)" srcset="assets/link-portfolio-light.svg"><img width="184" alt="Portfolio (kalebsux.engineer)" src="assets/link-portfolio.svg"></picture></a>
   <a href="https://www.linkedin.com/in/michael-angelo-bejona-985424370/"><picture><source media="(prefers-color-scheme: light)" srcset="assets/link-linkedin-light.svg"><img width="184" alt="LinkedIn" src="assets/link-linkedin.svg"></picture></a>
   <a href="https://codepen.io/kriegsata"><picture><source media="(prefers-color-scheme: light)" srcset="assets/link-codepen-light.svg"><img width="184" alt="CodePen" src="assets/link-codepen.svg"></picture></a>
   <a href="https://github.com/KriegSata?tab=repositories"><picture><source media="(prefers-color-scheme: light)" srcset="assets/link-repos-light.svg"><img width="184" alt="Repositories" src="assets/link-repos.svg"></picture></a>
 </p>
+
+<p align="center"><strong>Portfolio:</strong> <a href="https://kalebsux.engineer/">https://kalebsux.engineer/</a></p>
 
 <picture><source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg"><img width="100%" alt="" src="assets/divider.svg"></picture>
 
