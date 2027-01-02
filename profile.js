@@ -3,11 +3,53 @@ const narrow = matchMedia('(max-width:650px)')
 const reduced = matchMedia('(prefers-reduced-motion:reduce)')
 const panels = [...document.querySelectorAll('[data-art]')]
 const log = $('[data-art=about]')
-let events, observer
+const statsPanel = $('[data-art=stats]')
+let events, liveStats = null, observer
+
+function applyLiveStats(panel) {
+  if (!liveStats) return
+  const svg = panel.querySelector('svg')
+  if (!svg) return
+  const valueTexts = [...svg.querySelectorAll('text[font-size="24"]')]
+  if (valueTexts.length !== 4) return
+  const tools = parseInt(valueTexts[2].textContent, 10) || 0
+  const activeDays = parseInt(valueTexts[3].textContent, 10) || 0
+  const values = [liveStats.repos, liveStats.stars, tools, activeDays]
+  const maxVal = Math.max(...values, 1)
+  const centers = narrow.matches ? [60, 180, 300, 420] : [120, 360, 600, 840]
+  svg.querySelectorAll('rect.a').forEach(rect => rect.remove())
+  const ns = 'http://www.w3.org/2000/svg'
+  values.forEach((val, colIdx) => {
+    const bars = Math.max(1, Math.min(12, Math.round(12 * Math.log1p(val) / Math.log1p(maxVal))))
+    const cx = centers[colIdx]
+    const textEl = valueTexts[colIdx]
+    textEl.textContent = String(val)
+    textEl.setAttribute('y', String(185 - (bars - 1) * 7 - 13))
+    let anchor = textEl
+    for (let i = 0; i < bars; i++) {
+      const rect = document.createElementNS(ns, 'rect')
+      rect.setAttribute('x', String(cx - 29))
+      rect.setAttribute('y', String(185 - i * 7))
+      rect.setAttribute('width', '58')
+      rect.setAttribute('height', '6')
+      rect.setAttribute('rx', '1.4')
+      rect.setAttribute('fill', `rgb(${140 + i * 9},${12 + i * 4},${25 + i * 3})`)
+      rect.setAttribute('style', `--t:${colIdx * 170 + i * 75}ms`)
+      rect.setAttribute('class', 'a')
+      anchor.after(rect)
+      anchor = rect
+    }
+  })
+  panel.setAttribute('aria-label', `${liveStats.repos} public non-fork repositories, ${liveStats.stars} stars, ${tools} tools, ${activeDays} active days.`)
+}
 
 function draw(panel) {
   // Only bundled SVG markup is inserted. GitHub responses are assigned as text.
   panel.innerHTML = assets[panel.dataset.art + (narrow.matches ? '-small' : '')]
+  if (panel === statsPanel) {
+    applyLiveStats(panel)
+    return
+  }
   if (panel !== log || !events) return
   panel.querySelectorAll('.push').forEach((link, i) => {
     const event = events[i]
@@ -44,7 +86,17 @@ async function refresh() {
       if (!response.ok) throw Error('GitHub request failed')
       return response.json()
     }
-    const repos = await github('/users/KriegSata/repos?sort=pushed&per_page=30')
+    const repos = []
+    for (let page = 1; page <= 10; page++) {
+      const batch = await github('/users/KriegSata/repos?type=owner&sort=pushed&per_page=100&page=' + page)
+      repos.push(...batch)
+      if (batch.length < 100) break
+    }
+    liveStats = {
+      repos: repos.filter(repo => !repo.fork).length,
+      stars: repos.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0)
+    }
+    if (statsPanel) draw(statsPanel)
     const recent = repos.filter(repo => !repo.fork && repo.name.toLowerCase() !== 'kriegsata').slice(0,4)
     const rows = (await Promise.all(recent.map(async repo =>
       (await github('/repos/' + repo.full_name + '/commits?per_page=6')).map(commit => ({
