@@ -22,11 +22,11 @@ I build machine learning & computer vision systems and FastAPI backends. I’m o
 
 
 
-<picture><source media="(max-width: 650px)" srcset="assets/stats-small-af474bf8a189.svg"><img width="100%" alt="14 repos · 4 stars · 42 tools · 540 active days" src="assets/stats-7c6a5794da23.svg"></picture>
+<picture><source media="(max-width: 650px)" srcset="assets/stats-small-2bc5dbf6ae0e.svg"><img width="100%" alt="14 repos · 4 stars · 44 tools · 540 active days" src="assets/stats-69a0522de150.svg"></picture>
 
 
 
-<picture><source media="(max-width: 650px)" srcset="assets/arcade-small-fdf34ca15459.svg"><img width="100%" alt="Animated contribution snake · 1,225 commits" src="assets/arcade-1a3dade91839.svg"></picture>
+<picture><source media="(max-width: 650px)" srcset="assets/arcade-small-37daf807234d.svg"><img width="100%" alt="Animated contribution snake · 1,226 commits" src="assets/arcade-b6b630c9b98c.svg"></picture>
 
 
 
