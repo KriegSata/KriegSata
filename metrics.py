@@ -4,7 +4,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 def github(path):
-    headers = {'Accept': 'application/vnd.github+json'}
+    headers = {'Accept': 'application/vnd.github+json', 'User-Agent': 'KriegSata-Profile'}
     if token := os.getenv('GITHUB_TOKEN'):
         headers['Authorization'] = 'Bearer ' + token
     req = urllib.request.Request('https://api.github.com' + path, headers=headers)
@@ -39,9 +39,20 @@ m['tools'] = tool_count
 p.write_text(json.dumps(m, indent=2), encoding='utf8')
 
 month_label = today.strftime('%b %Y')
+stats_style = (
+    '<style>@media(prefers-reduced-motion:no-preference){'
+    '.a{transform-box:fill-box;transform-origin:center;animation:pop .55s var(--t) backwards,barWave 4.6s ease-in-out calc(1.2s + var(--t)) infinite}'
+    '@keyframes pop{from{opacity:0;transform:scale(.12)}70%{transform:scale(1.06)}}'
+    '@keyframes barWave{0%,68%,100%{filter:brightness(1)}80%{filter:brightness(1.45)}}'
+    '.live-dot{transform-box:fill-box;transform-origin:center;animation:dotBeat 2.2s ease-in-out infinite}'
+    '@keyframes dotBeat{0%,100%{opacity:.55;transform:scale(.85)}50%{opacity:1;transform:scale(1.2)}}'
+    '}</style>'
+)
 for suffix in ['', '-small']:
     sp = Path('assets/stats' + suffix + '.svg')
     s = sp.read_text(encoding='utf8')
+    s = re.sub(r'<style>.*?</style>', stats_style, s, count=1, flags=re.S)
+    s = s.replace('fill="#ff5148" style="--t:0ms" class="a"', 'fill="#ff5148" class="live-dot"')
     xs = (60, 180, 300, 420) if suffix else (120, 360, 600, 840)
     for x, value in zip(xs, [str(repo_count), str(star_count), str(tool_count), str(total)]):
         s = re.sub(r'(<text x="' + str(x) + r'"[^>]*font-size="24"[^>]*>)[^<]+', lambda match: match[1] + value, s)
