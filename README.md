@@ -10,6 +10,10 @@ I build machine learning & computer vision systems and FastAPI backends. I’m o
 
 
 
+<picture><source media="(max-width: 650px)" srcset="assets/studio-small-593aa631d835.svg"><img width="100%" alt="KriegSata animated pixel studio · live scrolling commits, coffee and Linux" src="assets/studio-6439b10577f9.svg"></picture>
+
+
+
 <picture><source media="(max-width: 650px)" srcset="assets/about-small-0a1450dbad57.svg"><img width="100%" alt="Recent public commits by KriegSata" src="assets/about-706b1d7d8e11.svg"></picture>
 
 
