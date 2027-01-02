@@ -18,7 +18,7 @@ I build machine learning & computer vision systems and FastAPI backends. I’m o
 
 
 
-<picture><source media="(max-width: 650px)" srcset="assets/stats-small-552bb077e29f.svg"><img width="100%" alt="14 repos · 3 stars · 42 tools · 539 active days" src="assets/stats-7f127a6dea6f.svg"></picture>
+<picture><source media="(max-width: 650px)" srcset="assets/stats-small-d1378bae4626.svg"><img width="100%" alt="14 repos · 3 stars · 42 tools · 539 active days" src="assets/stats-e57634719d11.svg"></picture>
 
 
 
