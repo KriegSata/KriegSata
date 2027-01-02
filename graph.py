@@ -2,7 +2,7 @@ import hashlib,json,re,sys,urllib.request,os
 from pathlib import Path
 from html import escape
 def request(path):
-    headers = {'Accept': 'application/vnd.github+json'}
+    headers = {'Accept': 'application/vnd.github+json', 'User-Agent': 'KriegSata-Profile'}
     if token := os.getenv('GITHUB_TOKEN'):
         headers['Authorization'] = 'Bearer ' + token
     req = urllib.request.Request('https://api.github.com' + path, headers=headers)
@@ -33,22 +33,29 @@ for w,k in [(960,''),(480,'-small')]:
  small=w==480
  dy=60 if small else 42
  h=74+dy*len(rows)
- def text(x,y,v,c='#fff3ef'):
-  return f'<text x="{x}" y="{y}" fill="{c}">{escape(v)}</text>'
+ line_len=dy*(len(rows)-1)
+ y_end=78+line_len
+ def text(x,y,v,c='#fff3ef',cls=''):
+  ca=f' class="{cls}"' if cls else ''
+  return f'<text{ca} x="{x}" y="{y}" fill="{c}">{escape(v)}</text>'
  red='#ff6259'
  gray='#beafb4'
  svg=f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="Consolas,monospace" font-size="16">
- <style>@media(prefers-reduced-motion:no-preference){{.push{{animation:logIn .6s backwards}}@keyframes logIn{{from{{opacity:0;transform:translateY(-12px)}}}}}}</style>
+ <defs><radialGradient id="sigGlow"><stop offset="0%" stop-color="#ffd0c7"/><stop offset="55%" stop-color="{red}" stop-opacity=".85"/><stop offset="100%" stop-color="{red}" stop-opacity="0"/></radialGradient></defs>
+ <style>@media(prefers-reduced-motion:no-preference){{.push{{animation:logIn .6s backwards}}@keyframes logIn{{from{{opacity:0;transform:translateY(-12px)}}}}.head-ring{{transform-box:fill-box;transform-origin:center;animation:headPing 2.4s cubic-bezier(.16,.84,.44,1) infinite}}@keyframes headPing{{0%{{opacity:.9;transform:scale(1)}}70%,100%{{opacity:0;transform:scale(2.3)}}}}.head-sha{{animation:shaGlow 3.2s ease-in-out infinite}}@keyframes shaGlow{{0%,100%{{fill:{red}}}50%{{fill:#ffc4b8}}}}.live-dot{{transform-box:fill-box;transform-origin:center;animation:dotBeat 2s ease-in-out infinite}}@keyframes dotBeat{{0%,100%{{opacity:.55;transform:scale(.85)}}50%{{opacity:1;transform:scale(1.18)}}}}.branch-dash{{stroke-dasharray:6 10;animation:dashFlow 2.6s linear infinite}}@keyframes dashFlow{{to{{stroke-dashoffset:-32}}}}}}</style>
  <rect width="100%" height="100%" fill="#0e0b0e" rx="14" stroke="#39282b"/>
- <rect x="24" y="26" width="11" height="11" fill="{red}"/>
+ <rect class="live-dot" x="24" y="26" width="11" height="11" rx="2" fill="{red}"/>
  {text(46,38,'about').replace('<text ', '<text font-size="20" font-weight="700" ')}{text(132,38,'git log --graph',gray)}{text(w-158,38,'public commits',red)}
- <path d="M34 78v{dy*(len(rows)-1)}" stroke="{red}" stroke-width="2"/>"""
+ <path d="M34 78v{line_len}" stroke="#57262a" stroke-width="2"/>
+ <path class="branch-dash" d="M34 78v{line_len}" stroke="{red}" stroke-width="2" opacity=".85"/>
+ <circle cx="34" cy="78" r="7" fill="url(#sigGlow)"><animate attributeName="cy" values="78;{y_end};78" dur="4.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="4.2s" repeatCount="indefinite"/></circle>
+ <rect class="head-ring" x="28" y="72" width="12" height="12" rx="2" fill="none" stroke="{red}" stroke-width="1.8"/>"""
  for i,e in enumerate(rows):
   y=78+i*dy
   repo=e['repo']['name']
   sha=e['payload']['head']
   branch=e['payload']['ref'].removeprefix('refs/heads/')
-  svg+=f"""<a class="push" style="animation-delay:{i*180}ms" href="https://github.com/{escape(repo)}/commit/{sha}" target="_blank" rel="noopener"><rect x="21" y="{y-17}" width="{w-40}" height="{dy}" fill="transparent"/><rect x="28" y="{y-6}" width="12" height="12" rx="2" stroke="{red}" stroke-width="2" fill="{red if i else '#0e0b0e'}"/>{text(58,y+5,sha[:7],red)}{text(150,y+5,repo.split('/')[1][:29])}{text(58 if small else 558,y+28 if small else y+5,'↳ '+branch[:20],gray)}{text(w-119,y+28 if small else y+5,e['created_at'][:10],gray)}</a>"""
+  svg+=f"""<a class="push" style="animation-delay:{i*140}ms" href="https://github.com/{escape(repo)}/commit/{sha}" target="_blank" rel="noopener"><rect x="21" y="{y-17}" width="{w-40}" height="{dy}" fill="transparent"/><rect x="28" y="{y-6}" width="12" height="12" rx="2" stroke="{red}" stroke-width="2" fill="{red if i else '#0e0b0e'}"/>{text(58,y+5,sha[:7],red,'' if i else 'head-sha')}{text(150,y+5,repo.split('/')[1][:29])}{text(58 if small else 558,y+28 if small else y+5,'↳ '+branch[:20],gray)}{text(w-119,y+28 if small else y+5,e['created_at'][:10],gray)}</a>"""
  Path('assets/about'+k+'.svg').write_text(svg+'</svg>',encoding='utf8')
 
 data_path = Path('data.js')
