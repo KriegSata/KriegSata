@@ -31,7 +31,7 @@ I build machine learning & computer vision systems and FastAPI backends. I’m o
 
 
 
-<picture><source media="(max-width: 650px)" srcset="assets/arcade-small-ed1cd8fb44fd.svg"><img width="100%" alt="Animated contribution snake · 1,235 commits" src="assets/arcade-8167916d28ec.svg"></picture>
+<picture><source media="(max-width: 650px)" srcset="assets/arcade-small-ff5f213563e7.svg"><img width="100%" alt="Animated contribution snake · 1,231 commits" src="assets/arcade-1ccb4cbe2a98.svg"></picture>
 
 <picture><source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg"><img width="100%" alt="" src="assets/divider.svg"></picture>
 
