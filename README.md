@@ -13,8 +13,6 @@ I build machine learning & computer vision systems and FastAPI backends. I’m o
   <a href="https://github.com/KriegSata?tab=repositories"><picture><source media="(prefers-color-scheme: light)" srcset="assets/link-repos-light.svg"><img width="184" alt="Repositories" src="assets/link-repos.svg"></picture></a>
 </p>
 
-<p align="center"><strong>Portfolio:</strong> <a href="https://kalebsux.engineer/">https://kalebsux.engineer/</a></p>
-
 <picture><source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg"><img width="100%" alt="" src="assets/divider.svg"></picture>
 
 <picture><source media="(prefers-color-scheme: light)" srcset="assets/studio-light-1350c30e9fb9.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/studio-eb04a87987ee.svg"><img width="100%" alt="KriegSata animated pixel studio · live scrolling commits, coffee and Linux" src="assets/studio-eb04a87987ee.svg"></picture>
