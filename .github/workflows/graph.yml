@@ -24,6 +24,9 @@ jobs:
         run: python3 graph.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - name: Refresh contribution snake
+        continue-on-error: true
+        run: python3 arcade.py
       - name: Publish changed cards
         run: |
           git config user.name github-actions[bot]
