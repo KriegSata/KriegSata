@@ -22,6 +22,10 @@ I build machine learning & computer vision systems and FastAPI backends. I’m o
 
 
 
+<picture><source media="(max-width: 650px)" srcset="assets/arcade-small-39408005d833.svg"><img width="100%" alt="Animated contribution snake · 1,093 commits" src="assets/arcade-c6d1acdd4323.svg"></picture>
+
+
+
 <picture><img width="100%" alt="Selected projects" src="assets/projects.svg"></picture>
 
 
