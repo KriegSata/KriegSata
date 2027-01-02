@@ -17,11 +17,11 @@ I build machine learning & computer vision systems and FastAPI backends. I’m o
 
 <picture><source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg"><img width="100%" alt="" src="assets/divider.svg"></picture>
 
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/studio-light-5a5a48b9a5fe.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/studio-15d73516873d.svg"><img width="100%" alt="KriegSata animated pixel studio · live scrolling commits, coffee and Linux" src="assets/studio-15d73516873d.svg"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/studio-light-1350c30e9fb9.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/studio-eb04a87987ee.svg"><img width="100%" alt="KriegSata animated pixel studio · live scrolling commits, coffee and Linux" src="assets/studio-eb04a87987ee.svg"></picture>
 
 
 
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/about-light-79e607c6658c.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/about-44426af7ce24.svg"><img width="100%" alt="Recent public commits by KriegSata" src="assets/about-44426af7ce24.svg"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/about-light-47aba44637ad.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/about-da319dd410d0.svg"><img width="100%" alt="Recent public commits by KriegSata" src="assets/about-da319dd410d0.svg"></picture>
 
 <picture><source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg"><img width="100%" alt="" src="assets/divider.svg"></picture>
 
@@ -33,7 +33,7 @@ I build machine learning & computer vision systems and FastAPI backends. I’m o
 
 
 
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/arcade-light-a7c9c1360877.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/arcade-f61b57c6a9aa.svg"><img width="100%" alt="Animated contribution snake · 1,251 commits" src="assets/arcade-f61b57c6a9aa.svg"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/arcade-light-4134a202d96b.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/arcade-288317e47c09.svg"><img width="100%" alt="Animated contribution snake · 1,257 commits" src="assets/arcade-288317e47c09.svg"></picture>
 
 <picture><source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg"><img width="100%" alt="" src="assets/divider.svg"></picture>
 
