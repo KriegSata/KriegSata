@@ -1,4 +1,4 @@
-<picture><source media="(max-width: 650px)" srcset="assets/hero-small-557bc4017278.svg"><img width="100%" alt="KriegSata · Machine learning, Linux and security" src="assets/hero-12f2cce0f061.svg"></picture>
+<picture><source media="(max-width: 650px)" srcset="assets/hero-small-1ac9fe1582a1.svg"><img width="100%" alt="KriegSata · Machine learning, Linux and security" src="assets/hero-47d882d482ba.svg"></picture>
 
 
 
