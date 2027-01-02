@@ -13,7 +13,7 @@ I build machine learning & computer vision systems and FastAPI backends. I’m o
   <a href="https://github.com/KriegSata?tab=repositories"><picture><source media="(prefers-color-scheme: light)" srcset="assets/link-repos-light.svg"><img width="184" alt="Repositories" src="assets/link-repos.svg"></picture></a>
 </p>
 
-
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg"><img width="100%" alt="" src="assets/divider.svg"></picture>
 
 <picture><source media="(max-width: 650px)" srcset="assets/studio-small-7a2c1379cdd2.svg"><img width="100%" alt="KriegSata animated pixel studio · live scrolling commits, coffee and Linux" src="assets/studio-46df709b7b1e.svg"></picture>
 
@@ -21,7 +21,7 @@ I build machine learning & computer vision systems and FastAPI backends. I’m o
 
 <picture><source media="(max-width: 650px)" srcset="assets/about-small-86447c2f3c2f.svg"><img width="100%" alt="Recent public commits by KriegSata" src="assets/about-44426af7ce24.svg"></picture>
 
-
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg"><img width="100%" alt="" src="assets/divider.svg"></picture>
 
 <picture><source media="(prefers-color-scheme: light)" srcset="assets/stack-light-077a1f614bf4.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack-1e20be06c2e4.svg"><img width="100%" alt="C, C++, Java, Python, JavaScript, TypeScript, Rust, Cloudflare, Firebase, Google Cloud, AWS, Hostinger VPS, Tailscale, WireGuard, PostgreSQL, MongoDB, MySQL, Redis, SQLite, FastAPI, Node.js, React, Spring, Apache ECharts, SQLAlchemy, TensorFlow, PyTorch, Ultralytics, ONNX, OpenCV, Pillow, NumPy, Tauri, Git, GitHub, Apache, Apache Tomcat, Nginx, Gradle, Vite, Docker, Kubernetes, Terraform, Postman" src="assets/stack-1e20be06c2e4.svg"></picture>
 
@@ -33,7 +33,7 @@ I build machine learning & computer vision systems and FastAPI backends. I’m o
 
 <picture><source media="(max-width: 650px)" srcset="assets/arcade-small-ed1cd8fb44fd.svg"><img width="100%" alt="Animated contribution snake · 1,235 commits" src="assets/arcade-8167916d28ec.svg"></picture>
 
-
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg"><img width="100%" alt="" src="assets/divider.svg"></picture>
 
 <picture><img width="100%" alt="Selected projects" src="assets/projects.svg"></picture>
 
